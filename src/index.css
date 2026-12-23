@@ -121,8 +121,8 @@
   .home-header { padding-block: 1.8dvh; }
 }
 @media (orientation: landscape) and (max-height: 500px) {
-  .home-header { padding-block: 6px; }
-  .hero-bio { top: 18%; }
+  .home-header { padding-block: max(env(safe-area-inset-top), 6px) 6px; }
+  .hero-bio { top: max(18%, 54px); }
 }
 .bio-reveal { animation: bio-reveal .7s ease-out both; }
 @keyframes bio-reveal { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
@@ -138,4 +138,15 @@ button:focus-visible, a:focus-visible { outline: 2px solid #CCFF00; outline-offs
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}
+
+@media (orientation: landscape) and (max-height: 500px) {
+  .drawer-body { padding-top: 1rem; }
+}
+@media (max-width: 639px) {
+  .drawer-body { scrollbar-gutter: auto; }
+  .home-header { padding-top: max(env(safe-area-inset-top), 1rem); }
+  .home-header button { min-height: 40px; }
+  .hero-bio { font-size: clamp(11px, 3.08vw, 1.95dvh); }
+  .hero-bio .availability { font-size: max(8px, .667em); }
 }

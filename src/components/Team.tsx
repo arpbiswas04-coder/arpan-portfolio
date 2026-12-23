@@ -1,6 +1,6 @@
 import { useLayoutEffect, useRef, useState } from 'react';
 import { gsap } from 'gsap';
-import { Home, Info, X } from 'lucide-react';
+import { Home, Info, X, Github, Linkedin, Globe } from 'lucide-react';
 import './team.css';
 
 // Only the shared shoulder seams need tracing. The PNG supplies the outer edges.
@@ -8,10 +8,49 @@ const firstSeam = 'L399 0 L399 384 L282 497 Q306 531 332 559 L388 590 Q427 614 4
 const secondSeam = 'L652 0 L666 510 L569 550 Q551 555 548 606 L524 818';
 const thirdSeam = 'L1020 0 L1075 481 L1187 519 Q1205 521 1214 550 Q1250 643 1282 818';
 const members = [
-  { name: 'Aritra Pal', bio: 'I enjoy building with the team at hackathons.', center: '16%', seam: firstSeam },
-  { name: 'Ayan Kumar Mondal', bio: 'I like exploring new ideas through prototypes.', center: '36%', seam: secondSeam },
-  { name: 'Arpan Biswas', bio: 'I bring the team together to build and test ideas.', center: '57%', seam: thirdSeam },
-  { name: 'Aritra Adak', bio: 'I enjoy solving problems with my teammates.', center: '84%', seam: 'L1447 0 V818' },
+  {
+    name: 'Aritra Pal',
+    role: 'Presentation & Showcase Lead',
+    bio: 'Handles presentation design, project storytelling, and visual demonstrations to communicate ideas effectively.',
+    links: [
+      { label: 'LinkedIn', icon: Linkedin, href: 'https://www.linkedin.com/in/aritra-pal-a30b9b369/' },
+      { label: 'GitHub', icon: Github, href: 'https://github.com/aritrapal888' },
+      { label: 'Portfolio', icon: Globe, href: 'https://aritra-portfolio.vercel.app/' },
+    ],
+    center: '16%', seam: firstSeam,
+  },
+  {
+    name: 'Ayan Kumar Mondal',
+    role: 'Lead Developer',
+    bio: 'Leads the technical development, coding, and implementation of project functionalities.',
+    links: [
+      { label: 'LinkedIn', icon: Linkedin, href: 'https://www.linkedin.com/in/ayankumarmondal/' },
+      { label: 'GitHub', icon: Github, href: 'https://github.com/ayankrmondal2003-rgb' },
+      { label: 'Portfolio', icon: Globe, href: 'https://portfolio-ayankumar.vercel.app/' },
+    ],
+    center: '36%', seam: secondSeam,
+  },
+  {
+    name: 'Arpan Biswas',
+    role: 'Team Lead & Developer',
+    bio: 'Leads ideation, product strategy, UI/UX design, and development. Also oversees project pitching and stage presentations.',
+    links: [
+      { label: 'LinkedIn', icon: Linkedin, href: 'https://www.linkedin.com/in/arpan-biswas-1576a7387/' },
+      { label: 'GitHub', icon: Github, href: 'https://github.com/arpbiswas04-coder' },
+    ],
+    center: '57%', seam: thirdSeam,
+  },
+  {
+    name: 'Aritra Adak',
+    role: 'Git & Repository Manager',
+    bio: 'Manages Git, GitHub, version control, and codebase collaboration to ensure smooth development workflows.',
+    links: [
+      { label: 'LinkedIn', icon: Linkedin, href: 'https://www.linkedin.com/in/aritra-adak-941408395/' },
+      { label: 'GitHub', icon: Github, href: 'https://github.com/aritraadak-hub' },
+      { label: 'Portfolio', icon: Globe, href: 'https://aritraadak.vercel.app/' },
+    ],
+    center: '84%', seam: 'L1447 0 V818',
+  },
 ];
 
 const results = [
@@ -23,6 +62,7 @@ const results = [
 const iconStyle = 'grid size-11 place-items-center rounded-full border border-white/20 bg-black/60 hover:text-acid-lime hover:border-acid-lime';
 
 export function Team() {
+  const details = useRef<HTMLDivElement>(null);
   const stats = useRef<HTMLDialogElement>(null);
   const summary = useRef<HTMLElement>(null);
   const repeatTap = useRef(false);
@@ -118,21 +158,21 @@ export function Team() {
             onPointerEnter={event => {
               if (event.pointerType === 'mouse') setActive(index);
             }}
-            onPointerLeave={event => {
-              if (event.pointerType === 'mouse') setActive(null);
-            }}
             onPointerDown={event => {
               // Capture the selection before touch focus can change it.
               repeatTap.current = event.pointerType === 'touch' && active === index;
             }}
             onFocus={() => setActive(index)}
-            onBlur={() => setActive(null)}
             onClick={event => {
               setActive(event.detail > 0 && repeatTap.current ? null : index);
               repeatTap.current = false;
             }}
             onKeyDown={event => {
-              if (event.key === 'Enter' || event.key === ' ') setActive(index);
+              if (event.key === 'Enter' || event.key === ' ') {
+                event.preventDefault();
+                setActive(index);
+                requestAnimationFrame(() => details.current?.querySelector("a")?.focus());
+              }
             }}
           />
         ))}
@@ -150,11 +190,26 @@ export function Team() {
           </dl>
         </section>
       )}
-      <div aria-live="polite" className="team-details" style={{ left: member?.center }}>
+      <div ref={details} aria-live="polite" className="team-details" style={{ left: member?.center }}>
         {member && <>
-          <strong className="font-display text-2xl uppercase">{member.name}</strong>
-          <p className="font-mono uppercase text-acid-lime text-xs">CSE undergrad · AI/ML engineering</p>
-          <p className="text-xs">{member.bio}</p>
+          <strong className="block px-5 font-display text-2xl uppercase">{member.name}</strong>
+          <p className="font-mono uppercase text-acid-lime text-xs">{member.role}</p>
+          <p className="text-sm leading-snug text-white/90">{member.bio}</p>
+          <div className="flex flex-wrap justify-center gap-1.5 pt-1 pb-2">
+            {member.links.map(({ label, href, icon: Icon }) => (
+              <a key={label} href={href} target="_blank" rel="noopener noreferrer"
+                className="group inline-flex min-h-10 items-center justify-center gap-1 sm:gap-1.5 rounded-lg border border-white/15 bg-white/5 px-1 sm:px-2 font-display text-xs sm:text-sm uppercase tracking-wide text-white transition-colors duration-200 hover:bg-acid-lime hover:text-black focus-visible:bg-acid-lime focus-visible:text-black active:bg-acid-lime active:text-black">
+                <span className="grid size-5 place-items-center rounded bg-black/40 text-acid-lime transition-colors group-hover:bg-black group-focus-visible:bg-black group-active:bg-black">
+                  <Icon size={14} aria-hidden="true" />
+                </span>
+                {label}
+              </a>
+            ))}
+          </div>
+          <button type="button" aria-label="Close member details" onClick={() => setActive(null)}
+            className="absolute top-0 right-0 grid size-10 place-items-center hover:text-acid-lime">
+            <X size={16} />
+          </button>
         </>}
       </div>
     </section>

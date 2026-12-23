@@ -21,6 +21,7 @@ export const MediaLightbox: React.FC<MediaLightboxProps> = ({
     const handleKeyDown = (e: KeyboardEvent) => {
       if (!isOpen) return;
       if (e.key === 'Escape') onClose();
+      if (e.target instanceof HTMLVideoElement) return;
       if (e.key === 'ArrowLeft') {
         onNavigate((currentIndex - 1 + media.length) % media.length);
       }
@@ -70,15 +71,16 @@ export const MediaLightbox: React.FC<MediaLightboxProps> = ({
               <video
                 src={currentItem}
                 controls
+                playsInline
                 autoPlay
-                className="max-h-[75dvh] max-w-full rounded-lg object-contain shadow-lg"
+                className="max-h-[72dvh] md:max-h-[min(75dvh,calc(85dvh_-_3rem))] max-w-full rounded-lg object-contain shadow-lg"
               />
             ) : (
               <img
                 src={currentItem}
                 alt={`Media ${currentIndex + 1}`}
                 decoding="async"
-                className="max-h-[75dvh] max-w-full rounded-lg object-contain shadow-lg select-none"
+                className="max-h-[72dvh] md:max-h-[min(75dvh,calc(85dvh_-_3rem))] max-w-full rounded-lg object-contain shadow-lg select-none"
               />
             )}
           </div>
@@ -109,7 +111,7 @@ export const MediaLightbox: React.FC<MediaLightboxProps> = ({
               </button>
 
               {/* Counter Indicator */}
-              <div className="absolute bottom-4 left-1/2 -translate-x-1/2 z-20 px-4 py-1.5 rounded-full bg-black/60 border border-white/10 font-mono text-xs text-white/80 select-none">
+              <div className="absolute top-4 left-1/2 -translate-x-1/2 z-20 px-4 py-1.5 rounded-full bg-black/60 border border-white/10 font-mono text-xs text-white/80 select-none">
                 {currentIndex + 1} / {media.length}
               </div>
             </>

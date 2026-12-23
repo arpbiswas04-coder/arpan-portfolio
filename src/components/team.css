@@ -45,18 +45,23 @@
   translate: -50%;
   width: max-content;
   max-width: 31%;
-  padding: .85rem 1.2rem;
+  padding: .85rem .65rem .25rem;
+  display: grid;
+  gap: .4rem;
+  text-align: center;
+  max-height: calc(100dvh - 5rem);
+  overflow-y: auto;
   background: #090910f5;
   border: 1px solid #ccff0099;
   border-radius: 12px;
-  pointer-events: none;
+
 }
 .team-details:empty, .team-mobile-summary { display: none; }
 @media (max-width: 800px) {
   .team-details {
     left: 50% !important;
     max-width: 94%;
-    bottom: max(1rem, calc(var(--portrait-height) + 25vw));
+    bottom: 1rem;
   }
 }
 @media (max-width: 767px) and (max-aspect-ratio: 3/4) and (min-height: 540px) {
@@ -73,7 +78,7 @@
     display: grid;
     gap: clamp(.75rem, 3dvh, 2rem);
   }
-  .team-details:not(:empty) { gap: .5rem; }
+  .team-details:not(:empty) { gap: .4rem; bottom: max(1rem, min(calc(var(--portrait-height) + 19vw), 100dvh - 20rem)); }
 }
 @media (prefers-reduced-motion: reduce) {
   .team-target { transition: none; }
