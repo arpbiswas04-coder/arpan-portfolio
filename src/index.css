@@ -73,11 +73,57 @@
 }
 
 /* Fit the visible mobile viewport, including browser controls and notches. */
-.portfolio-shell { height: 100vh; height: 100dvh; min-height: 360px; }
-.hero-headline { left: clamp(16px, 2.5vw, 40px); right: 16px; bottom: 12%; }
-.hero-kicker { font-size: 46px; }
-.hero-word { font-size: clamp(58px, 17vw, 84px); white-space: nowrap; }
-.hero-bio { top: 22%; left: 20px; width: 55%; max-width: 560px; }
+.portfolio-shell { height: 100vh; height: 100dvh; min-height: 0; }
+
+/* Phone reference: 390 × 657 visible CSS pixels. The PNG is square. */
+.hero-portrait {
+  width: min(70dvh, 158vw);
+  aspect-ratio: 1;
+  left: 68%;
+  translate: -50% 0;
+}
+.hero-bio {
+  top: max(17%, 70px);
+  left: 5%;
+  width: 54%;
+  font-size: min(3.08vw, 1.84dvh);
+}
+.hero-bio .availability { font-size: .667em; margin-top: 1em; }
+.hero-headline { left: 4%; bottom: 12%; gap: .6dvh; }
+.hero-kicker { font-size: min(11.8vw, 7dvh); }
+.hero-word { font-size: min(17vw, 10.1dvh); white-space: nowrap; }
+.hero-word[aria-label="COLLABORATION"] { font-size: min(14.4vw, 10.1dvh); }
+.hero-marquee { font-size: min(9.23vw, 5.5dvh); line-height: 1.1; }
+@media (max-width: 359px) {
+  .home-header { padding-inline: 2.5vw; }
+  .home-header .build-link { padding-inline: 8px; }
+  .home-header .build-link > svg:last-child { display: none; }
+}
+
+/* Laptop reference: 1536 × 826. Limit the portrait by height on wide displays. */
+@media (min-aspect-ratio: 1/1) {
+  .hero-portrait { width: min(50vw, 93dvh, 100dvh - 48px); left: 50%; }
+  .hero-headline { left: 2.5%; bottom: max(15%, 14dvh + 12px); gap: 1dvh; }
+  .hero-kicker { font-size: min(4.7vw, 8.75dvh); }
+  .hero-word, .hero-word[aria-label="COLLABORATION"] { font-size: min(10.1vw, 18.75dvh); }
+  .hero-bio {
+    top: max(17%, 78px);
+    left: auto;
+    right: 3.9%;
+    width: 36.5%;
+    text-align: right;
+    font-size: clamp(11px, 1.17vw, 2.2dvh);
+  }
+  .hero-bio .availability { justify-content: flex-end; font-size: max(8px, .56em); }
+  .hero-marquee { font-size: min(7.15vw, 12.8dvh); line-height: 1; }
+}
+@media (orientation: landscape) and (max-height: 720px) {
+  .home-header { padding-block: 1.8dvh; }
+}
+@media (orientation: landscape) and (max-height: 500px) {
+  .home-header { padding-block: 6px; }
+  .hero-bio { top: 18%; }
+}
 .bio-reveal { animation: bio-reveal .7s ease-out both; }
 @keyframes bio-reveal { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
 [data-paused="true"] .animate-marquee, [data-paused="true"] .animate-pulse { animation-play-state: paused; }
@@ -86,42 +132,10 @@
 .certificate-card { contain-intrinsic-size: auto 500px; }
 button, a, input, textarea, select { touch-action: manipulation; }
 button:focus-visible, a:focus-visible { outline: 2px solid #CCFF00; outline-offset: 4px; }
-@media (min-width: 640px) {
-  .hero-kicker { font-size: 50px; }
-  .hero-word { font-size: 96px; }
-}
-@media (min-width: 768px) {
-  .hero-kicker { font-size: 44px; }
-  .hero-word { font-size: 90px; }
-  .hero-headline { bottom: auto; top: 72%; transform: translateY(-50%); }
-  .hero-bio { top: 17%; left: auto; right: clamp(30px, 4vw, 60px); width: 42%; text-align: right; }
-}
-@media (min-width: 1024px) {
-  .hero-kicker { font-size: 54px; }
-  .hero-word { font-size: 116px; }
-}
-@media (min-width: 1280px) {
-  .hero-kicker { font-size: 72px; }
-  .hero-word { font-size: 155px; }
-}
 @media (hover: none), (pointer: coarse) { .cursor-glow { display: none; } }
 @media (max-width: 639px) {
   .drawer-body input, .drawer-body textarea, .drawer-body select { font-size: 16px; }
 }
-@media (max-height: 500px) and (orientation: landscape) {
-  .hero-bio { top: 25%; right: 20px; left: auto; width: 40%; text-align: right; }
-  .hero-bio p { font-size: 11px; }
-  .hero-headline { top: auto; bottom: 18%; transform: none; }
-}
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
-}
-
-/* Fill more of the phone hero without moving the desktop portrait. */
-@media (max-width: 767px) and (orientation: portrait) {
-  .hero-bio { top: 17%; }
-  .hero-portrait {
-    transform: scale(1.18);
-    transform-origin: 50% 100%;
-  }
 }

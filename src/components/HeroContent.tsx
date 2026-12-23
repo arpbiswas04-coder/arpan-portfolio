@@ -27,15 +27,15 @@ export const HeroContent: React.FC<{ paused?: boolean }> = ({ paused = false }) 
   }, [wordIndex, paused, reducedMotion]);
   return (
     <div className="absolute inset-0 z-20 pointer-events-none select-none">
-      <div className="hero-headline absolute z-30 flex flex-col items-start gap-1 sm:gap-2 leading-none">
+      <div className="hero-headline absolute z-30 flex flex-col items-start leading-none">
         <h2 className="hero-kicker font-display font-black leading-none scale-y-110 uppercase tracking-wider text-stroke-white m-0">BUILD WITH</h2>
         <h1 className="hero-word font-display font-black uppercase tracking-tight leading-[0.82] drop-shadow-[0_0_40px_rgba(204,255,0,0.4)] text-[#CCFF00] m-0" aria-label={WORDS[wordIndex]}>
           <span aria-hidden="true">{text}</span>
         </h1>
       </div>
       <div className="hero-bio absolute z-20 font-poppins">
-        <p className="text-white/80 leading-relaxed text-xs md:text-sm lg:text-base xl:text-lg bio-reveal">{BIO}</p>
-        <div className="mt-3 flex items-center gap-2 md:justify-end text-[8px] md:text-[9px] lg:text-[10px] tracking-widest text-white/50 uppercase">
+        <p className="text-white/80 leading-relaxed bio-reveal">{BIO}</p>
+        <div className="availability flex items-center gap-2 tracking-widest text-white/50 uppercase">
           <span className="w-1.5 h-1.5 rounded-full bg-[#CCFF00] shrink-0 animate-pulse" />
           <span>AVAILABLE FOR AI/ML ENGINEERING &amp; SYSTEM ARCHITECTURE</span>
         </div>

@@ -3,6 +3,7 @@ import { AnimatePresence, MotionConfig } from 'framer-motion';
 import { BackgroundVideo } from './components/BackgroundVideo';
 import { CursorGlow } from './components/CursorGlow';
 import { Header } from './components/Header';
+import { Team } from './components/Team';
 import { HeroContent } from './components/HeroContent';
 import { HeroImage } from './components/HeroImage';
 import { FooterMarquee } from './components/FooterMarquee';
@@ -10,6 +11,15 @@ import { InfoDrawer } from './components/InfoDrawer';
 import { IntroScreen } from './components/IntroScreen';
 
 export function App() {
+  const [team, setTeam] = useState(location.hash === '#4-loops');
+  useEffect(() => {
+    const navigate = () => {
+      setTeam(location.hash === '#4-loops');
+      setIsDrawerOpen(false);
+    };
+    window.addEventListener('hashchange', navigate);
+    return () => window.removeEventListener('hashchange', navigate);
+  }, []);
   const [pageHidden, setPageHidden] = useState(document.hidden);
   useEffect(() => {
     const update = () => setPageHidden(document.hidden);
@@ -66,9 +76,8 @@ export function App() {
       {/* Cursor Reactive Glow Layer */}
       <CursorGlow paused={pauseHero} />
 
-      {/* z-30: Fixed Header */}
+      {team ? (!showIntro && <Team />) : <>
       <Header onOpenDrawer={handleOpenDrawer} />
-
       {/* z-20: Hero Content (Mammoth Headline & Typewriter Bio) */}
       <HeroContent paused={pauseHero} />
 
@@ -77,6 +86,7 @@ export function App() {
 
       {/* z-30: Footer Marquee */}
       <FooterMarquee />
+      </>}
 
       {/* z-50: Sliding Info Drawer */}
       <InfoDrawer

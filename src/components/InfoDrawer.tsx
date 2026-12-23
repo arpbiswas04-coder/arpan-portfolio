@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, ArrowLeft, Send, CheckCircle2, Download, ExternalLink, Code2, Cpu, Globe, Sparkles, User, Briefcase, Rocket, FileText, Github, Linkedin, Award } from 'lucide-react';
 import { MediaLightbox } from './MediaLightbox';
+import { ProjectDetails, type Project } from './ProjectDetails';
 import { supabase } from '../lib/supabase';
 
 const projectImages = import.meta.glob<string>('../../projects/*.{png,jpg,jpeg}', { eager: true, query: '?url', import: 'default' });
@@ -51,6 +52,7 @@ export const InfoDrawer: React.FC<InfoDrawerProps> = ({
   initialTab = 'MENU',
 }) => {
   const [activeTab, setActiveTab] = useState<TabType>('MENU');
+  const [selected, setSelected] = useState<Project | null>(null);
   const [formSubmitted, setFormSubmitted] = useState(false);
   const [isSending, setIsSending] = useState(false);
   const [sendError, setSendError] = useState<string | null>(null);
@@ -84,6 +86,7 @@ export const InfoDrawer: React.FC<InfoDrawerProps> = ({
   };
 
   useEffect(() => {
+    setSelected(null);
     if (initialTab && initialTab !== 'MENU') {
       setActiveTab(initialTab as TabType);
     } else {
@@ -136,15 +139,80 @@ export const InfoDrawer: React.FC<InfoDrawerProps> = ({
     { id: 'CERTIFICATES', label: 'CERTIFICATES', desc: 'Achievements & Learning Credentials', icon: Award },
     { id: 'RESUME', label: 'RESUME', desc: 'Technical Skills & CV', icon: FileText },
     { id: "LET'S BUILD", label: "LET'S BUILD", desc: 'Collaboration & Inquiries', icon: Sparkles },
+    { id: 'TEAM', label: '4 LOOPS', desc: 'Meet my hackathon team', icon: User },
   ];
 
-  const projectSections = [
+  const projectSections: { title: string; projects: Project[] }[] = [
     { title: 'Hackathon', projects: [
+      {
+        title: "AWKWARD — Survive the Family Function",
+        category: "LARPATHON",
+        desc: "A 3D browser game about finishing six family obligations and getting home before your social battery runs out.",
+        tech: ["TypeScript", "Three.js", "Game Development"],
+        problem: "How do you turn the pressure of an Indian family gathering into a game where even a quick glance at your phone can get you in trouble?",
+        solution: "Players juggle errands, conversations and the family group chat. Avoiding a relative saves energy, but getting caught can cost you respect.",
+        features: [
+          "Customize your outfit for six celebrations, from Diwali to a wedding",
+          "Manage social battery, Izzat and Nazar while relatives move around the venue",
+          "Try the daily event, race the clock in Speedrun or play Rishtedaar Survival",
+        ],
+        stack: ["TypeScript", "Three.js", "Vite", "Vercel"],
+        architecture: "TypeScript rules update a shared world state that Three.js renders as an isometric venue. Characters use A* pathfinding to reach destinations such as the family photo stage.",
+        results: "The game runs in a browser without an account or download. Each gathering brings together 20 relatives and vendors with their own routines.",
+        demo: "https://awkward-zeta.vercel.app/",
+        link: "https://github.com/arpbiswas04-coder/AWKWARD",
+        media: gallery("AWKWARD "),
+      },
+      {
+        title: "Aero Atlas 2.0",
+        category: "Space Robotics & Microwave Technology Summit & Business Pitch Competition — Team 4 Loops",
+        desc: "A browser-based simulator for planning expeditions and exploring Mars and the Moon in first person using NASA terrain data.",
+        tech: ["3D Terrain", "Mission Planning", "Planetary Exploration"],
+        problem: "Planning a surface walk takes more than measuring distance. Steep ground and limited supplies can make a short route difficult to finish.",
+        solution: "Plan a route on a 3D map, then walk it in first person to see how terrain affects the expedition.",
+        features: ["Compare slope and elevation on Mars and the Moon", "Walk a planned route through a helmet view", "Follow narrated tours in English, Hindi and Bengali"],
+        stack: ["JavaScript", "Three.js", "WebGL", "Vite", "Cloudflare Pages"],
+        architecture: "Three.js renders planetary terrain from NASA data. The planner uses slope and elevation to preview a route before a first-person surface walk.",
+        results: "Explore Mars and the Moon, or follow a narrated tour in English, Hindi, or Bengali.",
+        award: "Winner",
+        demo: "https://aero-atlas.pages.dev",
+        link: "https://github.com/arpbiswas04-coder/AeroAtlas-2.0",
+        media: [
+          "01-mars-globe.png", "10-marswalk-planner.png", "11-helmet-view.png",
+          "14-moon-globe.jpg", "13-solar-system.jpg", "02-crater-elevation.png",
+        ].map(file => `https://raw.githubusercontent.com/arpbiswas04-coder/AeroAtlas-2.0/HEAD/docs/screenshots/team-4-loops/${file}`),
+      },
+      {
+        title: "Maitri",
+        category: "BUG BUSTERS: CODE KOLKATA 2026 — Team 4 Loops",
+        desc: "An Android safety app that lets users send an SOS to nearby responders and share their location with trusted contacts.",
+        tech: ["Kotlin", "FastAPI", "PostGIS"],
+        problem: "In an emergency, a trusted contact may be too far away to help. Sharing a location with everyone nearby also raises privacy concerns.",
+        solution: "Maitri connects a person requesting help with nearby responders and keeps trusted contacts informed as the incident changes.",
+        features: ["Hold for three seconds to send an SOS", "Find responders within a one-kilometre radius", "Control location sharing with a trusted circle"],
+        stack: ["Kotlin", "FastAPI", "PostGIS", "Firebase", "WebSockets"],
+        architecture: "The Kotlin app sends an SOS to FastAPI. PostGIS finds responders within one kilometre, and WebSockets deliver incident updates.",
+        results: "A three-second press starts an alert. Users control who can see their location.",
+        award: "Winner",
+        link: "https://github.com/arpbiswas04-coder/maitri_",
+        media: [
+          "https://raw.githubusercontent.com/arpbiswas04-coder/maitri_/HEAD/design-reference/dark-board.png",
+          "https://raw.githubusercontent.com/arpbiswas04-coder/maitri_/HEAD/design-reference/light-board.png",
+        ],
+      },
       {
         title: "Aero Atlas",
         category: "NASA Space Apps Challenge 2026 — Team 4 Loops",
         desc: "A browser-based Mars exploration simulator combining 3D terrain, oxygen-aware route planning, and a mission journal.",
         tech: ["3D Terrain", "Mars Exploration"],
+        problem: "A straight line across a Martian crater can hide steep slopes and a costly return trip. Explorers need to see the terrain and oxygen budget together.",
+        solution: "Aero Atlas puts route planning directly on a 3D Mars map so explorers can compare paths before committing to a simulated walk.",
+        features: ["Inspect 3D Martian terrain", "Plot waypoints and estimate oxygen use", "Save observations in a local mission journal"],
+        stack: ["JavaScript", "Three.js", "WebGL", "GLSL", "Vite"],
+        architecture: "Three.js renders terrain and routes in WebGL. The browser loads prepared terrain data and saves mission journals locally.",
+        results: "Explorers compare routes against an oxygen budget before setting out on Mars.",
+        award: "Winner",
+        demo: "https://aeroatlas.onrender.com",
         link: "https://github.com/ayankrmondal2003-rgb/AeroAtlas",
         media: gallery("AeroAtlas"),
       },
@@ -153,6 +221,14 @@ export const InfoDrawer: React.FC<InfoDrawerProps> = ({
         category: "MLH Hacktoberfest 2026 — Team 4 LOOPS",
         desc: "An interactive typing platform with races, practice sessions, and performance statistics to help users improve speed and accuracy.",
         tech: ["Typing Practice", "Performance Analytics"],
+        problem: "A single typing score hides the trade-off between speed and accuracy and gives learners little direction for their next session.",
+        solution: "Type.e turns typing practice into a race. Progress on the track reflects how much of the passage the player has typed.",
+        features: ["Race through a passage in real time", "Track words per minute and accuracy", "Review performance across practice sessions"],
+        stack: ["JavaScript", "Node.js", "HTML", "CSS"],
+        demo: "https://grid-community-hacktoberfest.onrender.com",
+        architecture: "The typing trainer maps progress through a passage to movement on a race track. Session statistics connect the race to typing practice.",
+        results: "Compare speed and accuracy across practice sessions and races.",
+        award: "Winner",
         link: "https://github.com/arpbiswas04-coder/GRID-COMMUNITY-HACKTOBERFEST",
         media: gallery("Type.e "),
       },
@@ -161,6 +237,14 @@ export const InfoDrawer: React.FC<InfoDrawerProps> = ({
         category: "Hack4Haldia 2026 — Team 4 LOOPS",
         desc: "A collaborative whiteboard for brainstorming, sketching, and diagramming together in real time, with shared rooms and live drawing.",
         tech: ["Real-time Collaboration", "WebSockets"],
+        problem: "Remote teammates need to sketch ideas together without sending new screenshots after every change.",
+        solution: "FUNBOARD gives each room a shared whiteboard and sends drawing updates to connected participants in real time.",
+        features: ["Create a room and invite people by link or ID", "Draw together on one canvas", "See changes as teammates make them"],
+        stack: ["Node.js", "Express", "Socket.IO", "WebSockets"],
+        architecture: "A Node.js server uses Socket.IO to broadcast drawing events to everyone in a shared room.",
+        results: "Participants join by room ID or link and see edits as teammates draw.",
+        award: "Winner",
+        demo: "https://funboard-dubb.onrender.com",
         link: "https://github.com/arpbiswas04-coder/TEAM-B-HACK-4-HALDIA-VOYAGE",
         media: gallery("Funboard "),
       },
@@ -169,6 +253,13 @@ export const InfoDrawer: React.FC<InfoDrawerProps> = ({
         category: "CodeVoyage 2026 — Team 4 LOOPS",
         desc: "An AI-powered football analytics platform that turns match footage into player and ball tracking, movement heatmaps, and performance insights for teams and coaches.",
         tech: ["Computer Vision", "YOLO", "React"],
+        problem: "Coaches reviewing match footage have to follow the ball and several players at once to understand changes in possession and team shape.",
+        solution: "MatchVision turns match footage into tracks and team-level statistics that coaches can review alongside movement patterns.",
+        features: ["Track players and the ball", "Group players by team", "Review possession, passes and movement heatmaps"],
+        stack: ["Python", "YOLO", "PyTorch", "FastAPI", "React"],
+        architecture: "A Python pipeline detects players and the ball with YOLO. FastAPI serves the analysis to a React dashboard.",
+        results: "Review movement heatmaps, possession and passing patterns from match footage.",
+        award: "Finalist",
         link: "https://github.com/arpbiswas04-coder/MatchVision-Codevoyage",
         media: gallery("Matchvision "),
       },
@@ -177,6 +268,13 @@ export const InfoDrawer: React.FC<InfoDrawerProps> = ({
         category: "Build with Bharat 2.0 — Team 4 LOOPS",
         desc: "A digital platform connecting traditional artisans with customers, bringing authentic crafts from hands to homes.",
         tech: ["Artisans", "Marketplace"],
+        problem: "Traditional artisans need a way to present their work online, while buyers need a simple way to discover crafts and their makers.",
+        solution: "Karigar brings sellers and buyers into one marketplace with separate workspaces for managing and discovering handmade goods.",
+        features: ["Browse craft listings as a buyer", "Manage a storefront as a seller", "Switch languages across the marketplace"],
+        stack: ["React", "Vite", "React Router", "i18next"],
+        architecture: "React Router separates buyer and seller dashboards. Each has its own state, with shared sign-in and translation support.",
+        results: "Artisans can present their work to customers through a dedicated storefront.",
+        award: "Semifinalist",
         link: "https://github.com/arpbiswas04-coder/KARIGAR",
         media: gallery("karigar "),
       },
@@ -185,6 +283,13 @@ export const InfoDrawer: React.FC<InfoDrawerProps> = ({
         category: 'Tejas India Hackathon — Team 4 Loops',
         desc: 'A marketplace platform connecting tourists with local vendors — homestays, guides, artisans, and experience providers — across Bihar, with AI-assisted trip discovery and bilingual content.',
         tech: ['React', 'Node.js', 'AI Travel Assistant'],
+        problem: "Travelers planning a trip across Bihar often have to search separately for local guides, homestays and cultural experiences.",
+        solution: "Setu brings local providers into one searchable marketplace and helps visitors build a trip around their interests.",
+        features: ["Explore local stays and guides", "Discover artisan experiences", "Plan a trip with bilingual content and AI assistance"],
+        stack: ["React", "Node.js", "Express", "SQLite"],
+        architecture: "A React interface connects to a Node.js and Express backend with SQLite storage. Bilingual listings support trip discovery.",
+        results: "Travelers can find local guides, homestays and craft experiences across Bihar.",
+        award: "Finalist",
         link: 'https://github.com/arpbiswas04-coder/SETU---TEJAS-INDIA-HACKATHON',
         media: ['/SETU1.jpeg', '/SETU2.jpeg', '/SETU3.jpeg', '/SETU4.jpeg', '/SETU5.jpeg', '/SETU6.jpeg', '/SETU7.jpeg', '/SETU8.jpeg', '/SETU9.jpeg', '/SETU10.jpeg', '/SETU11.jpeg', '/SETU12.jpeg'],
       },
@@ -193,6 +298,13 @@ export const InfoDrawer: React.FC<InfoDrawerProps> = ({
         category: 'ISRO BAH 2026 — Team Trinova',
         desc: 'GenAI-based cloud removal and reconstruction system for LISS-IV satellite imagery, built for the Bharatiya Antariksh Hackathon 2026.',
         tech: ['Python', 'GAN', 'PyTorch'],
+        problem: "Clouds obscure surface details in satellite imagery, leaving gaps in scenes used for land observation.",
+        solution: "Meghdrishti generates an estimate of cloud-covered regions so analysts can compare a reconstruction with the original observation.",
+        features: ["Process LISS-IV and Sentinel-2 imagery", "Estimate hidden areas with a generative model", "Compare source and reconstructed images"],
+        stack: ["Python", "PyTorch", "FastAPI", "GAN"],
+        demo: "https://meghdrishti.vercel.app",
+        architecture: "A PyTorch generative model reconstructs cloud-covered regions of satellite imagery. FastAPI exposes the model to the interface.",
+        results: "Compare the cloud-obscured input with the reconstructed image.",
         link: 'https://github.com/arpbiswas04-coder/Meghdrishti',
         media: ['/MEGHDRISHTI1.jpeg', '/MEGHDRISHTI2.jpeg', '/MEGHDRISHTI3.jpeg', '/MEGHDRISHTI4.jpeg'],
       },
@@ -201,6 +313,12 @@ export const InfoDrawer: React.FC<InfoDrawerProps> = ({
         category: 'HackArena HIT',
         desc: 'An AI-powered diagnostic and wellness advisory system predicting heart and kidney disease risk using custom-trained ML models, with an interactive wellness advisory dashboard.',
         tech: ['Python', 'Streamlit', 'scikit-learn'],
+        problem: "Heart and kidney risk models use different inputs, making it difficult to explore both in one interface.",
+        solution: "This educational dashboard brings two prediction models into a single interface with separate forms for each model.",
+        features: ["Switch between heart and kidney models", "Enter model-specific measurements", "Review model estimates and wellness information"],
+        stack: ["Python", "Streamlit", "scikit-learn", "Pandas", "NumPy"],
+        architecture: "A Streamlit interface collects model inputs and passes them to separate heart and kidney disease classifiers.",
+        results: "The dashboard displays model estimates alongside wellness information.",
         link: 'https://github.com/arpbiswas04-coder/HACKARENA-HIT',
         media: [],
       },
@@ -209,16 +327,82 @@ export const InfoDrawer: React.FC<InfoDrawerProps> = ({
         category: 'Embedded Systems',
         desc: 'A smart parking system (built in Tinkercad) with automated entry/exit gating via ultrasonic sensors, real-time slot occupancy tracking, and PIR-based eco power-saving for the display.',
         tech: ['Arduino', 'C++'],
+        problem: "A parking gate needs to respond to arriving vehicles while keeping the available-space count accurate as cars leave.",
+        solution: "An Arduino simulation coordinates gate movement, space counting and a motion-sensitive display.",
+        features: ["Detect approaching vehicles with ultrasonic sensors", "Operate entry and exit gates independently", "Reduce display power use when the lot is idle"],
+        stack: ["Arduino", "C++", "Tinkercad"],
+        architecture: "An Arduino reads ultrasonic sensors and drives servo gates. A motion sensor controls the display when the lot is idle.",
+        results: "The Tinkercad simulation tracks available spaces as vehicles enter and leave.",
         link: 'https://github.com/arpbiswas04-coder/Smart-Parking-System',
         media: [],
       },
     ] },
     { title: 'Personal', projects: [
       {
+        title: "Rocket Catch 3D",
+        category: "Reinforcement Learning",
+        desc: "A neural controller steers a descending booster and coordinates two tower arms to catch it in a 3D simulation.",
+        tech: ["MuJoCo", "PPO"],
+        problem: "A descending booster has to align with a narrow tower while the catcher arms close at precisely the right moment.",
+        solution: "A simulated controller learns from demonstrations and reinforcement learning to coordinate the booster and both catcher arms.",
+        features: ["Coordinate three engine throttles", "Steer the booster and control yaw", "Inspect the catch in an interactive 3D viewer"],
+        stack: ["Python", "MuJoCo", "PyTorch", "PPO"],
+        architecture: "A neural controller learns from demonstrations and PPO in MuJoCo. It coordinates three throttles, thrust direction and two catcher arms.",
+        results: "The interactive viewer shows how the booster aligns with a single recovery tower.",
+        link: "https://github.com/arpbiswas04-coder/Rocket-Catch-3D-Reinforcement-learning",
+        media: [
+          "https://raw.githubusercontent.com/arpbiswas04-coder/Rocket-Catch-3D-Reinforcement-learning/HEAD/media/previews/3d-polished-tower.png",
+          "https://raw.githubusercontent.com/arpbiswas04-coder/Rocket-Catch-3D-Reinforcement-learning/HEAD/media/previews/3d-polished-close.png",
+        ],
+      },
+      {
+        title: "Rocket Land 3D",
+        category: "Reinforcement Learning",
+        desc: "A neural pilot trained on demonstrations guides an off-center booster back to the pad and lands it on four legs.",
+        tech: ["Stable-Baselines3", "Imitation Learning"],
+        problem: "An off-center booster needs to correct sideways drift and slow its descent without tipping over or bouncing on contact.",
+        solution: "A neural pilot learns from demonstration flights to steer back to the pad, brake and settle on four legs.",
+        features: ["Simulate six degrees of freedom", "Model contact at each landing leg", "Inspect landings in a 3D flight monitor"],
+        stack: ["Python", "MuJoCo", "PyTorch", "Stable-Baselines3", "Pygame"],
+        architecture: "A six-degree-of-freedom simulation models contact at each landing leg. Demonstrations and dataset aggregation train the neural pilot.",
+        results: "In recorded simulator tests, the pilot landed 59 of 60 distant starts and all 30 inbound starts.",
+        link: "https://github.com/arpbiswas04-coder/Rocket-Land-3D-Reinforcement-Learning",
+        media: [
+          "https://raw.githubusercontent.com/arpbiswas04-coder/Rocket-Land-3D-Reinforcement-Learning/HEAD/media/descent-v3-landed.png",
+        ],
+      },
+      {
+        title: "RocketLab — Training an AI to Land a Rocket",
+        category: "Reinforcement Learning",
+        desc: "A PPO agent learns to land in LunarLander-v3. A dashboard replays flights alongside telemetry, rewards, and landing outcomes.",
+        tech: ["Gymnasium", "PPO"],
+        problem: "An episode reward alone makes it hard to tell why a landing failed or how a change to training affected the flight.",
+        solution: "RocketLab pairs each recorded flight with its telemetry and reward history so a viewer can trace a landing back to the agent’s decisions.",
+        features: ["Train a PPO agent in LunarLander-v3", "Replay recorded episodes with telemetry", "Compare reward shaping experiments"],
+        stack: ["Python", "Gymnasium", "PyTorch", "PPO"],
+        demo: "https://rocket-lab-sigma.vercel.app",
+        architecture: "A PPO agent trains in Gymnasium’s LunarLander-v3. Recorded episodes feed a static playback dashboard.",
+        results: "Compare reward shaping experiments through flight replays, telemetry and episode outcomes.",
+        link: "https://github.com/arpbiswas04-coder/Training-an-AI-to-land-a-rocket-reinforcement-learning-",
+        media: [
+          "https://raw.githubusercontent.com/arpbiswas04-coder/Training-an-AI-to-land-a-rocket-reinforcement-learning-/HEAD/frontend/data/flights-0hffwtz6/episode-01.jpg",
+          "https://raw.githubusercontent.com/arpbiswas04-coder/Training-an-AI-to-land-a-rocket-reinforcement-learning-/HEAD/frontend/data/flights-0hffwtz6/episode-02.jpg",
+          "https://raw.githubusercontent.com/arpbiswas04-coder/Training-an-AI-to-land-a-rocket-reinforcement-learning-/HEAD/frontend/data/flights-0hffwtz6/episode-03.jpg",
+          "https://raw.githubusercontent.com/arpbiswas04-coder/Training-an-AI-to-land-a-rocket-reinforcement-learning-/HEAD/frontend/data/flights-0hffwtz6/episode-04.jpg",
+        ],
+      },
+      {
         title: "Image Classification",
         category: "Computer Vision",
         desc: "An image classification project exploring happy and sad image recognition with machine learning.",
         tech: ["Python", "Image Classification"],
+        problem: "A trained image classifier is difficult to test for someone who cannot run a machine learning notebook.",
+        solution: "Mood Machine gives the classifier a web interface that displays its Happy or Sad label and confidence for each upload.",
+        features: ["Upload an image in the browser", "Run inference through a hosted API", "Compare the predicted label with its confidence score"],
+        stack: ["React", "FastAPI", "TensorFlow", "Python"],
+        architecture: "React sends an uploaded image to a FastAPI endpoint that runs a TensorFlow classifier.",
+        results: "The interface displays the predicted class and the model’s confidence.",
+        demo: "https://image-classification-happy-sad.vercel.app",
         link: "https://github.com/arpbiswas04-coder/ImageClassification-Happy-Sad-",
         media: gallery("Image Classificaation "),
       },
@@ -227,6 +411,13 @@ export const InfoDrawer: React.FC<InfoDrawerProps> = ({
         category: "Reinforcement Learning",
         desc: "A reinforcement learning project training a Deep Q-Network agent to play Flappy Bird and learn from its interactions with the game.",
         tech: ["Python", "Deep Q-Network", "Reinforcement Learning"],
+        problem: "A game score alone cannot show how an agent learned when to flap and when to fall between pipes.",
+        solution: "The project connects a Deep Q-Network to a game viewer so visitors can see the decisions behind a run.",
+        features: ["Train with experience replay", "Watch the trained agent play", "Track performance through a live dashboard"],
+        stack: ["Python", "PyTorch", "FastAPI", "React", "WebSockets"],
+        architecture: "A PyTorch Deep Q-Network trains with experience replay and a target network. The dashboard receives game updates over WebSockets.",
+        results: "Watch the trained agent navigate pipes and track its performance across games.",
+        demo: "https://flappy-bird-dqn-vo2r.onrender.com",
         link: "https://github.com/arpbiswas04-coder/FlappyBird-DQN",
         media: gallery("Flappy Bird "),
       },
@@ -235,6 +426,12 @@ export const InfoDrawer: React.FC<InfoDrawerProps> = ({
         category: 'AI Agents & Automation',
         desc: 'An AI-powered developer card generator that orchestrates intelligent agents to analyze GitHub profiles and render high-fidelity, interactive developer cards with curated aesthetic themes.',
         tech: ['Google ADK', 'FastMCP', 'FastAPI', 'Gemini'],
+        problem: "A developer’s work is spread across a profile and multiple repositories, making it hard to summarize in a shareable format.",
+        solution: "The generator gathers GitHub data and turns selected profile highlights into a themed developer card.",
+        features: ["Analyze a public GitHub profile", "Generate a compact developer summary", "Preview different visual themes"],
+        stack: ["Google ADK", "FastMCP", "FastAPI", "Gemini", "React"],
+        architecture: "Google ADK agents use FastMCP tools to analyze GitHub profile data. FastAPI connects the agents to the card editor.",
+        results: "Generate a developer card from a GitHub profile and explore different visual themes.",
         link: 'https://github.com/arpbiswas04-coder/Github-card-generator',
         media: ['/GITHUB_CARD1.jpeg'],
       },
@@ -243,6 +440,13 @@ export const InfoDrawer: React.FC<InfoDrawerProps> = ({
         category: 'AI-Powered Web App',
         desc: 'A premium, AI-powered single-page chess platform with immersive game modes, a real-time AI tutor, and multiple engine difficulty levels.',
         tech: ['React', 'Gemini AI', 'JavaScript'],
+        problem: "A chess player practicing alone can see the result of a move but may need help understanding the position.",
+        solution: "ArenaX pairs an interactive chessboard with a tutor that uses the current board position to discuss possible moves.",
+        features: ["Validate legal moves in the browser", "Play at different difficulty levels", "Ask an AI tutor about the current position"],
+        stack: ["JavaScript", "Chess.js", "Tailwind CSS", "Gemini"],
+        demo: "https://arena-x-chess.vercel.app",
+        architecture: "Chess.js maintains the board and validates moves. A Gemini tutor provides feedback during play.",
+        results: "Play against different difficulty levels and review positions with the tutor.",
         link: 'https://github.com/arpbiswas04-coder/ArenaX-Chess',
         media: ['/ARENA1.jpeg', '/ARENA2.jpeg', '/ARENA3.jpeg', '/ARENA4.jpeg', '/ARENA5.jpeg', '/ARENA6.jpeg'],
       },
@@ -251,6 +455,12 @@ export const InfoDrawer: React.FC<InfoDrawerProps> = ({
         category: 'Vibecodethon — Team Vector',
         desc: "An adaptive, multi-turn AI technical interview agent that conducts realistic, personalized interviews grounded in a candidate's actual learning journey — not a scripted quiz.",
         tech: ['Python', 'LLM Agents'],
+        problem: "A fixed interview script misses what a learner actually built and cannot probe the reasoning behind an unexpected answer.",
+        solution: "The interviewer uses the candidate’s learning history to choose an opening question and adapts the conversation as they respond.",
+        features: ["Ground questions in a 31-day AI cohort", "Carry context across interview turns", "Generate follow-ups from earlier answers"],
+        stack: ["Python", "FastAPI", "Gemini"],
+        architecture: "A FastAPI backend gives Gemini the learner’s cohort context and previous answers to guide follow-up questions.",
+        results: "The interview adapts to the candidate’s work across a 31-day enterprise AI cohort.",
         link: 'https://github.com/arpbiswas04-coder/Vibecodethon',
         media: ['/INTERVIEW1.jpeg', '/INTERVIEW2.jpeg', '/INTERVIEW3.jpeg', '/INTERVIEW4.jpeg', '/INTERVIEW5.jpeg', '/INTERVIEW6.jpeg'],
       },
@@ -272,6 +482,9 @@ export const InfoDrawer: React.FC<InfoDrawerProps> = ({
     { type: 'event', title: "Hack4Haldia 2026 (MLH) — Winner", desc: 'Built FUNBOARD — a real-time collaborative whiteboard for brainstorming and sketching, with Team 4 LOOPS.' },
     { type: 'event', title: "MLH Hacktoberfest 2026 — Winner", desc: 'Built Type.e — an interactive typing platform with races, practice sessions, and performance tracking, with Team 4 LOOPS.' },
     { type: 'event', title: "NASA Space Apps Challenge 2026, Haldia — Winner", desc: 'Built Aero Atlas — a Mars exploration simulator with 3D terrain and oxygen-aware route planning, with Team 4 Loops.' },
+    { type: 'event', title: 'BUG BUSTERS: CODE KOLKATA 2026 — Winner', desc: 'Built Maitri with Team 4 Loops — an Android safety app that sends SOS alerts to nearby responders and trusted contacts.' },
+    { type: 'event', title: 'Space Robotics & Microwave Technology Summit & Business Pitch Competition — Winner', desc: 'Built Aero Atlas 2.0 with Team 4 Loops — a browser simulator for planning routes and exploring Mars and the Moon in first person.' },
+    { type: 'event', title: 'LARPATHON', desc: 'Built AWKWARD — a 3D browser game where players race to finish six tasks at an Indian family gathering before their social battery runs out.' },
 
   ];
 
@@ -313,7 +526,7 @@ export const InfoDrawer: React.FC<InfoDrawerProps> = ({
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               onClick={onClose}
-              className="fixed inset-0 z-40 bg-black/70 backdrop-blur-sm cursor-pointer"
+              className={`fixed inset-0 z-40 backdrop-blur-sm cursor-pointer ${selected ? 'bg-black/20' : 'bg-black/70'}`}
             />
 
             {/* Drawer Container */}
@@ -329,7 +542,10 @@ export const InfoDrawer: React.FC<InfoDrawerProps> = ({
                 <div className="flex items-center gap-3">
                   {activeTab !== 'MENU' && (
                     <button
-                      onClick={() => setActiveTab('MENU')}
+                      onClick={() => {
+                        setSelected(null);
+                        setActiveTab('MENU');
+                      }}
                       aria-label="Back to navigation"
                       className="p-2 rounded-full hover:bg-white/10 text-white/70 hover:text-[#CCFF00] transition-colors cursor-pointer"
                     >
@@ -367,7 +583,12 @@ export const InfoDrawer: React.FC<InfoDrawerProps> = ({
                         return (
                           <button
                             key={item.id}
-                            onClick={() => setActiveTab(item.id as TabType)}
+                            onClick={() => {
+                              if (item.id === 'TEAM') {
+                                location.hash = '4-loops';
+                                onClose();
+                              } else setActiveTab(item.id as TabType);
+                            }}
                             className="group relative flex items-center justify-between p-5 rounded-xl border border-white/10 bg-white/5 hover:bg-[#CCFF00] hover:text-black transition-all duration-300 text-left overflow-hidden cursor-pointer"
                           >
                             <div className="flex items-center gap-4 relative z-10">
@@ -375,7 +596,7 @@ export const InfoDrawer: React.FC<InfoDrawerProps> = ({
                                 <Icon className="w-5 h-5" />
                               </div>
                               <div>
-                                <h4 className="font-display text-2xl tracking-wider uppercase">
+                                <h4 className={`font-display text-2xl tracking-wider uppercase ${item.id === 'TEAM' ? 'text-acid-lime group-hover:text-black' : ''}`}>
                                   {item.label}
                                 </h4>
                                 <p className="font-sans text-xs text-white/60 group-hover:text-black/80 font-medium">
@@ -493,12 +714,13 @@ export const InfoDrawer: React.FC<InfoDrawerProps> = ({
                       {section.projects.map((proj, idx) => (
                         <div
                           key={idx}
-                          className="project-card group block p-4 sm:p-5 rounded-xl border border-white/10 bg-white/5 hover:bg-[#CCFF00] hover:text-black transition-all duration-300 text-left overflow-hidden space-y-3"
+                          data-selected={selected?.link === proj.link}
+                          className="project-card group relative block p-4 sm:p-5 rounded-xl border border-white/10 bg-white/5 hover:bg-acid-lime data-[selected=true]:bg-acid-lime transition-all duration-300 text-left overflow-hidden space-y-3"
                         >
                           {/* Media Gallery Preview Grid (if media.length > 0) */}
                           {proj.media && proj.media.length > 0 && (
                             <div
-                              className="grid grid-cols-2 min-[440px]:grid-cols-4 gap-2 mb-3"
+                              className="relative z-10 grid grid-cols-2 min-[440px]:grid-cols-4 gap-2 mb-3"
                               onClick={(e) => e.stopPropagation()}
                             >
                               {proj.media.slice(0, 4).map((mPath, mIdx) => {
@@ -525,7 +747,7 @@ export const InfoDrawer: React.FC<InfoDrawerProps> = ({
                                       />
                                     ) : (
                                       <img
-                                        src={thumbnail(mPath)}
+                                        src={mPath.startsWith('https://') ? mPath : thumbnail(mPath)}
                                         alt={`${proj.title} thumbnail ${mIdx + 1}`}
                                         loading="lazy" decoding="async"
                                         className="w-full h-full object-cover transition-transform duration-300 group-hover/thumb:scale-105"
@@ -544,31 +766,24 @@ export const InfoDrawer: React.FC<InfoDrawerProps> = ({
                           )}
 
                           <div className="flex items-center justify-between">
-                            <span className="font-mono text-xs text-[#CCFF00] group-hover:text-black/70 font-semibold uppercase tracking-wider">
+                            <span className="font-mono text-xs text-[#CCFF00] group-hover:text-black/70 group-data-[selected=true]:text-black/70 font-semibold uppercase tracking-wider">
                               {proj.category}
                             </span>
-                            <a
-                              href={proj.link}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="p-1 hover:text-black transition-colors cursor-pointer"
-                              onClick={(e) => e.stopPropagation()}
+                            <button
+                              aria-label={`Show ${proj.title} details`}
+                              aria-expanded={selected?.link === proj.link}
+                              className="p-1 cursor-pointer after:absolute after:inset-0"
+                              onClick={() => setSelected(proj)}
                             >
-                              <ExternalLink className="w-4 h-4 text-white/40 group-hover:text-black transition-colors" />
-                            </a>
+                              <ExternalLink className="w-4 h-4 text-white/60 group-hover:text-black group-data-[selected=true]:text-black" />
+                            </button>
                           </div>
 
-                          <a
-                            href={proj.link}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="block font-display text-xl tracking-wide uppercase text-white group-hover:text-black transition-colors hover:underline cursor-pointer"
-                            onClick={(e) => e.stopPropagation()}
-                          >
+                          <h5 className="font-display text-xl tracking-wide uppercase text-white group-hover:text-black group-data-[selected=true]:text-black">
                             {proj.title}
-                          </a>
+                          </h5>
 
-                          <p className="font-sans text-xs text-white/70 group-hover:text-black/80 leading-relaxed transition-colors">
+                          <p className="font-sans text-xs text-white/70 group-hover:text-black/80 group-data-[selected=true]:text-black/80 leading-relaxed transition-colors">
                             {proj.desc}
                           </p>
 
@@ -576,7 +791,7 @@ export const InfoDrawer: React.FC<InfoDrawerProps> = ({
                             {proj.tech.map((t, i) => (
                               <span
                                 key={i}
-                                className="font-mono text-[10px] px-2.5 py-1 rounded bg-white/10 group-hover:bg-black/10 text-white/80 group-hover:text-black font-medium transition-colors"
+                                className="font-mono text-[10px] px-2.5 py-1 rounded bg-white/10 group-hover:bg-black/10 group-data-[selected=true]:bg-black/10 text-white/80 group-hover:text-black group-data-[selected=true]:text-black font-medium transition-colors"
                               >
                                 {t}
                               </span>
@@ -793,6 +1008,15 @@ export const InfoDrawer: React.FC<InfoDrawerProps> = ({
         )}
       </AnimatePresence>
 
+      {isOpen && activeTab === 'PROJECTS' && selected && (
+        <ProjectDetails key={selected.link}
+          project={selected}
+          onClose={() => setSelected(null)}
+          onExpand={openLightbox}
+          viewingImage={lightboxState.isOpen}
+          thumbnail={thumbnail}
+        />
+      )}
       {/* Fullscreen Lightbox Modal */}
       <MediaLightbox
         isOpen={lightboxState.isOpen}

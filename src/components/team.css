@@ -1,0 +1,76 @@
+.team {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  overflow: hidden;
+  background: #00000a66;
+  --portrait-height: min(56.53vw, 92dvh);
+}
+.team-title {
+  position: absolute;
+  top: max(0px, 100% - var(--portrait-height) - 19vw);
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  overflow: hidden;
+  font-size: min(31vw, 58dvh);
+  line-height: 1.12;
+  letter-spacing: -.025em;
+  color: #cf0;
+}
+.team-title span:first-child {
+  margin-right: .13em;
+  color: transparent;
+  -webkit-text-stroke: .14vw white;
+}
+.team-stage {
+  position: absolute;
+  z-index: 1;
+  top: calc(100% - var(--portrait-height));
+  width: 100%;
+  height: auto;
+}
+.team-target {
+  cursor: pointer;
+  transition: opacity .25s ease;
+}
+.team-details {
+  position: absolute;
+  z-index: 2;
+  bottom: 2%;
+  translate: -50%;
+  width: max-content;
+  max-width: 31%;
+  padding: .85rem 1.2rem;
+  background: #090910f5;
+  border: 1px solid #ccff0099;
+  border-radius: 12px;
+  pointer-events: none;
+}
+.team-details:empty, .team-mobile-summary { display: none; }
+@media (max-width: 800px) {
+  .team-details {
+    left: 50% !important;
+    max-width: 94%;
+    bottom: max(1rem, calc(var(--portrait-height) + 25vw));
+  }
+}
+@media (max-width: 767px) and (max-aspect-ratio: 3/4) and (min-height: 540px) {
+  .team-info { display: none; }
+  .team-mobile-summary, .team-details:not(:empty) {
+    position: absolute;
+    inset: 4.5rem 0 calc(var(--portrait-height) + 19vw);
+    left: 0 !important;
+    width: min(94%, 28rem);
+    height: fit-content;
+    margin: auto;
+    translate: none;
+    text-align: center;
+    display: grid;
+    gap: clamp(.75rem, 3dvh, 2rem);
+  }
+  .team-details:not(:empty) { gap: .5rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .team-target { transition: none; }
+}
