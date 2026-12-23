@@ -19,6 +19,9 @@ const thumbnailByUrl = Object.fromEntries(
 const thumbnail = (url: string) => thumbnailByUrl[url] ?? `/thumbnails/${encodeURIComponent(url.split('/').pop()!)}.jpg`;
 
 const certificates = [
+  { title: "Bug Busters: Code Kolkata 2026 — Winner", src: certificateImages["../../certificates/Winner_Code_Kolkata.png"] },
+  { title: "Bug Busters: Code Kolkata 2026 — Finalist", src: certificateImages["../../certificates/Finalist_Code_Kolkata.png"] },
+  { title: "Winter Hacks 2026 — WeMakeDevs × AWS · Participation", src: certificateImages["../../certificates/wemakedevs-certificate-7XTJ4863G8.png"] },
   { title: "Bharatiya Antariksh Hackathon", src: certificateImages["../../certificates/Bhartiya Antariksh Hackathon.jpeg"] },
   { title: "Build with Bharat 2.0", src: certificateImages["../../certificates/Build wih Bharat 2.0.jpg"] },
   { title: "Codevoyage 2026", src: certificateImages["../../certificates/Codevoyage 2026.jpeg"] },

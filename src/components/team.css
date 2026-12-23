@@ -32,7 +32,11 @@
 }
 .team-target {
   cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
   transition: opacity .25s ease;
+}
+.team-target:focus:not(:focus-visible) {
+  outline: none;
 }
 .team-details {
   position: absolute;
