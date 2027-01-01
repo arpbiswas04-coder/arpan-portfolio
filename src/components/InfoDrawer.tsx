@@ -1,7 +1,7 @@
 import { gsap } from 'gsap';
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { X, ArrowLeft, Send, CheckCircle2, Download, ExternalLink, Code2, Cpu, Globe, Sparkles, User, Briefcase, Rocket, FileText, Github, Linkedin, Award } from 'lucide-react';
+import { X, ArrowLeft, Send, CheckCircle2, Download, ExternalLink, Sparkles, User, Briefcase, Rocket, FileText, Github, Linkedin, Award } from 'lucide-react';
 import { MediaLightbox } from './MediaLightbox';
 import { ProjectDetails, VideoThumbnail, type Project } from './ProjectDetails';
 import { supabase } from '../lib/supabase';
@@ -165,6 +165,26 @@ export const InfoDrawer: React.FC<InfoDrawerProps> = ({
   const projectSections: { title: string; projects: Project[] }[] = [
     { title: 'Hackathon', projects: [
       {
+        title: "BookLoop",
+        category: "AWS Winter Hacks",
+        desc: "A campus marketplace where students buy, sell and swap used textbooks. They can search by course and semester, save books to a personal shelf and arrange pickups on campus.",
+        topics: ["textbook-exchange","campus-marketplace","python","aws-lambda","dynamodb"],
+        example: "A student looking for a circuits textbook filters listings by semester and price, messages the seller and meets them at the library. The seller scans a QR code to confirm the handover.",
+        problem: "Students finish a semester with textbooks they no longer need, while the next class struggles to find affordable copies nearby.",
+        solution: "BookLoop connects students on the same campus and keeps each listing, conversation and pickup request together.",
+        features: [
+          "Filter books by college, course, semester, condition and price",
+          "Save books to My Shelf and get alerts for matching listings",
+          "Chat with sellers, schedule pickups and verify handovers by QR code",
+        ],
+        stack: ["Python", "AWS Lambda", "API Gateway", "DynamoDB", "Amazon S3"],
+        architecture: "API Gateway routes requests to a Python Lambda function that serves the website and API. DynamoDB stores listings and pickup requests, while S3 stores book photos.",
+        results: "Students can track both purchases and sales in one account. Conditional writes in DynamoDB prevent two buyers from booking the same copy.",
+        link: "https://github.com/arpbiswas04-coder/Bookloop",
+        demo: "https://1ivlqtpu90.execute-api.ap-southeast-2.amazonaws.com/",
+        media: gallery("BookLoop "),
+      },
+      {
         title: "AWKWARD — Survive the Family Function",
         category: "LARPATHON",
         desc: "A 3D browser game about finishing six family obligations and getting home before your social battery runs out.",
@@ -254,7 +274,7 @@ export const InfoDrawer: React.FC<InfoDrawerProps> = ({
         solution: "Type.e turns typing practice into a race. Progress on the track reflects how much of the passage the player has typed.",
         features: ["Race through a passage in real time", "Track words per minute and accuracy", "Review performance across practice sessions"],
         stack: ["JavaScript", "Node.js", "HTML", "CSS"],
-        demo: "https://grid-community-hacktoberfest.onrender.com",
+        demo: "https://type-e-krsc.onrender.com/",
         architecture: "The typing trainer maps progress through a passage to movement on a race track. Session statistics connect the race to typing practice.",
         results: "Compare speed and accuracy across practice sessions and races.",
         award: "Winner",
@@ -274,7 +294,7 @@ export const InfoDrawer: React.FC<InfoDrawerProps> = ({
         architecture: "A Node.js server uses Socket.IO to broadcast drawing events to everyone in a shared room.",
         results: "Participants join by room ID or link and see edits as teammates draw.",
         award: "Winner",
-        demo: "https://funboard-dubb.onrender.com",
+        demo: "https://funboard-0eyu.onrender.com/",
         link: "https://github.com/arpbiswas04-coder/TEAM-B-HACK-4-HALDIA-VOYAGE",
         media: gallery("Funboard "),
       },
@@ -292,6 +312,7 @@ export const InfoDrawer: React.FC<InfoDrawerProps> = ({
         results: "Review movement heatmaps, possession and passing patterns from match footage.",
         award: "Finalist",
         link: "https://github.com/arpbiswas04-coder/MatchVision-Codevoyage",
+        demo: "https://matchvision-7jn7.onrender.com/",
         media: gallery("Matchvision "),
       },
       {
@@ -373,6 +394,92 @@ export const InfoDrawer: React.FC<InfoDrawerProps> = ({
       },
     ] },
     { title: 'Personal', projects: [
+      {
+        title: "WebSticky",
+        category: "Chrome Extension",
+        desc: "A Chrome extension for leaving sticky notes, highlights and checklists beside the text they refer to. Reopen a page and WebSticky looks for the passages you marked.",
+        topics: ["chrome-extension","web-annotation","sticky-notes","react","typescript"],
+        example: "Highlight a tricky step in a tutorial and pin a checklist beside it. When you return, open the side panel to see what you still need to try.",
+        problem: "A bookmark saves the page, but finding the paragraph that prompted a question can mean reading the whole article again.",
+        solution: "WebSticky keeps each note with its page and uses the selected text and surrounding context to find the passage again after edits.",
+        features: [
+          "Highlight text and pin notes to specific parts of a page",
+          "Set reminders and review notes in the Chrome side panel",
+          "Search across saved notes and export a backup",
+        ],
+        stack: ["TypeScript", "React", "WXT", "Chrome Extensions API"],
+        architecture: "A content script matches saved quotes against page text and draws highlights with the CSS Custom Highlight API. The extension stores notes locally and schedules reminders with Chrome alarms.",
+        results: "Notes stay available without an account. If a passage changes too much to match reliably, WebSticky keeps the note for manual reattachment.",
+        link: "https://github.com/arpbiswas04-coder/WebSticky",
+        demo: "https://websticky.vercel.app/",
+        demoLabel: "Visit",
+        media: gallery("WebSticky "),
+      },
+      {
+        title: "Heartlab",
+        category: "Deep Learning & Medical Imaging",
+        desc: "An interactive dashboard for two educational experiments in cardiac data analysis. Explore how neural networks classify ECG beats and trace the left atrium in MRI scans.",
+        topics: ["ecg-classification","mri-segmentation","pytorch","monai","3d-unet"],
+        example: "Select supraventricular beats in the ECG explorer and filter for mistakes. Switch between the original and refined models to see how many beats each classified as normal.",
+        problem: "The original classifier reached 97.19% accuracy but missed more than a third of supraventricular beats. Overall accuracy hid that gap.",
+        solution: "Three additional networks recheck normal and supraventricular predictions. A separate MRI experiment compares predicted left atrium boundaries with reference annotations.",
+        features: [
+          "Filter ECG waveforms by true class and prediction outcome",
+          "Compare confusion matrices, precision and recall across five beat classes",
+          "Review MRI probability maps alongside reference outlines and per-scan Dice scores",
+        ],
+        stack: ["Python", "PyTorch", "MONAI", "Jupyter", "JavaScript"],
+        architecture: "PyTorch networks classify individual ECG beats. A MONAI 3D U-Net segments MRI volumes from a separate dataset. The dashboard displays saved results offline without a Python server.",
+        results: "On 21,892 test beats, supraventricular recall rose from 65.11% to 84.17%. The U-Net averaged 0.7452 Dice on the four validation scans also used to select the checkpoint. Neither experiment has clinical validation.",
+        link: "https://github.com/arpbiswas04-coder/Heart-Problem-Prediction",
+        demo: "https://arpbiswas04-coder.github.io/Heart-Problem-Prediction/",
+        media: gallery("Heartlab "),
+      },
+      {
+        title: "Humanoid",
+        category: "Reinforcement Learning",
+        desc: "A simulated humanoid learns to balance and walk in MuJoCo. Soft Actor-Critic trains the robot to control 17 motors using rewards alone, without demonstrations or scripted footsteps.",
+        topics: ["reinforcement-learning","mujoco","soft-actor-critic","robotics","pytorch"],
+        example: "Watch the 100K, 500K and 600K controllers start from the same pose. Compare how long each stays upright and how far it travels before losing balance.",
+        problem: "A robot can earn rewards for moving forward even if it soon falls. How can we tell which stage of training produces the steadiest walk?",
+        solution: "I saved controllers throughout two training runs and tested each from the same 20 starting poses, measuring balance and forward displacement separately.",
+        features: [
+          "Replay three training checkpoints side by side",
+          "Compare the original and revised reward functions",
+          "Track time upright, forward displacement and total reward",
+        ],
+        stack: ["Python", "MuJoCo", "Gymnasium", "Stable-Baselines3", "PyTorch"],
+        architecture: "Gymnasium supplies joint and contact data from MuJoCo to a neural network. Soft Actor-Critic learns continuous motor commands, and a separate evaluation uses fixed starting conditions for each controller.",
+        results: "The 600K controller stayed upright for all 15 seconds in 14 of 20 trials. The tuned 800K controller travelled the farthest on average at 5.17 metres.",
+        link: "https://github.com/arpbiswas04-coder/Humanoid",
+        media: [
+          "/humanoid/11-100k-500k-550k.mp4",
+          "/humanoid/12-100k-500k-600k.mp4",
+          "/humanoid/14-100k-500k-700k.mp4",
+          "/humanoid/compare-600k-900k-950k.mp4",
+          "/humanoid/tuned-1000k.mp4",
+        ],
+      },
+      {
+        title: "Quakes",
+        category: "Machine Learning & Geospatial Visualization",
+        desc: "An interactive 3D globe for exploring historical earthquakes, following live USGS reports and comparing annual earthquake forecasts with recorded events.",
+        topics: ["earthquake-forecasting","machine-learning","threejs","usgs","backtesting"],
+        example: "Replay 2025 around Japan, then switch on the forecast layer to see which earthquakes fell inside the areas the model ranked highest.",
+        problem: "A map of past earthquakes shows where activity clusters, but how well do those patterns carry over to a new year?",
+        solution: "Quakes estimates the annual chance of at least one magnitude 5.5 or larger earthquake in each of 16,200 grid cells. It cannot predict the exact time or location of an event.",
+        features: [
+          "Replay seismic activity from 1990 onward alongside tectonic plate boundaries",
+          "Filter live USGS reports by magnitude, location and time window",
+          "Compare two forecast models with historical frequencies from 2014 through 2025",
+        ],
+        stack: ["Python", "scikit-learn", "JavaScript", "Three.js", "Canvas"],
+        architecture: "Python groups USGS records into 2° × 2° cells and trains models on earlier years. Three.js and Canvas display the forecasts and observed earthquakes on a globe.",
+        results: "In the 2025 backtest, the top 5% of cells ranked by the V3 model included 204 of the 257 cells that recorded an M5.5+ earthquake (79.38% coverage).",
+        link: "https://github.com/arpbiswas04-coder/Earthquake-Prediction",
+        demo: "https://arpbiswas04-coder.github.io/Earthquake-Prediction/",
+        media: gallery("Quakes "),
+      },
       {
         title: "Rocket Catch 3D",
         category: "Reinforcement Learning",

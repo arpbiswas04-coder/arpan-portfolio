@@ -47,7 +47,7 @@ const members = [
     links: [
       { label: 'LinkedIn', icon: Linkedin, href: 'https://www.linkedin.com/in/aritra-adak-941408395/' },
       { label: 'GitHub', icon: Github, href: 'https://github.com/aritraadak-hub' },
-      { label: 'Portfolio', icon: Globe, href: 'https://aritraadak.vercel.app/' },
+      { label: 'Portfolio', icon: Globe, href: 'https://aritra-adak-portfolio.vercel.app/' },
     ],
     center: '84%', seam: 'L1447 0 V818',
   },

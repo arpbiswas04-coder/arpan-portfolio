@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { AnimatePresence, MotionConfig } from 'framer-motion';
 import { BackgroundVideo } from './components/BackgroundVideo';
 import { CursorGlow } from './components/CursorGlow';

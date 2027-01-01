@@ -19,6 +19,7 @@ export interface Project {
   results: string;
   award?: string;
   demo?: string;
+  demoLabel?: string;
 }
 
 interface Props {
@@ -173,7 +174,7 @@ export function ProjectDetails({ project, onClose, onExpand, viewingImage, thumb
         </section>
         <div className="flex flex-wrap gap-3 font-display uppercase">
           <a href={link} target="_blank" rel="noreferrer" className="flex items-center gap-2 rounded-lg bg-acid-lime text-black py-3 px-5"><Github size={17} /> GitHub</a>
-          {project.demo && <a href={project.demo} target="_blank" rel="noreferrer" className="flex items-center gap-2 rounded-lg border border-white/40 py-3 px-5">Live demo <ExternalLink size={17} /></a>}
+          {project.demo && <a href={project.demo} target="_blank" rel="noreferrer" className="flex items-center gap-2 rounded-lg border border-white/40 py-3 px-5">{project.demoLabel ?? "Live demo"} <ExternalLink size={17} /></a>}
         </div>
       </div>
     </aside>
